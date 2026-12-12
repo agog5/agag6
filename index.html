@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEEL DINO RUN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-wrapper">
+        <!-- ЭКРАН ВВОДА НИКНЕЙМА -->
+        <div id="nickname-screen" class="menu-screen">
+            <h1 class="menu-title">STEEL DINO RUN</h1>
+            <div class="nickname-box">
+                <label for="nickname-input" class="nickname-label">ВВЕДИТЕ ВАШ НИКНЕЙМ:</label>
+                <input type="text" id="nickname-input" class="nickname-input" placeholder="Игрок..." maxlength="15" autocomplete="off">
+                <button id="btn-save-nick" class="menu-btn btn-play">ПРОДОЛЖИТЬ</button>
+            </div>
+        </div>
+
+        <!-- ГЛАВНОЕ МЕНЮ -->
+        <div id="main-menu" class="menu-screen hidden">
+            <h1 class="menu-title">STEEL DINO RUN</h1>
+            <div class="player-badge">
+                <span>ГОНЩИК: <strong id="display-nickname">ИГРОК</strong></span>
+                <button id="btn-change-nick" class="btn-edit-nick" title="Сменить ник">✎</button>
+            </div>
+            <div class="menu-content">
+                <div class="menu-buttons">
+                    <button id="btn-start" class="menu-btn btn-play">ИГРАТЬ</button>
+                    <button id="btn-multiplayer" class="menu-btn btn-secondary btn-mp-custom">МУЛЬТИПЛЕЕР</button>
+                    <button id="btn-char" class="menu-btn btn-secondary">СКИНЫ</button>
+                    <button id="btn-maps" class="menu-btn btn-secondary btn-maps-custom">ВЫБОР КАРТЫ</button>
+                    <button id="btn-leaderboard" class="menu-btn btn-secondary btn-leader-custom">ТАБЛИЦА ЛИДЕРОВ</button>
+                    <button id="btn-credits" class="menu-btn btn-secondary">CREDITS</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ОКНО МУЛЬТИПЛЕЕРА -->
+        <div id="mp-modal" class="modal-overlay hidden">
+            <div class="modal-card modal-card-small">
+                <h2>МУЛЬТИПЛЕЕР</h2>
+                <div class="mp-content">
+                    <button id="btn-create-room" class="menu-btn btn-play">СОЗДАТЬ КОМНАТУ</button>
+                    <div class="mp-divider">— или —</div>
+                    <label for="room-code-input" class="nickname-label">КОД КОМНАТЫ:</label>
+                    <input type="text" id="room-code-input" class="nickname-input" placeholder="0000" maxlength="4" inputmode="numeric">
+                    <button id="btn-join-room" class="menu-btn btn-secondary">ВОЙТИ В КОМНАТУ</button>
+                    <p id="mp-status" class="mp-status">Создайте комнату или введите код друга</p>
+                </div>
+                <button id="btn-close-mp" class="menu-btn btn-secondary modal-close-btn">ЗАКРЫТЬ</button>
+            </div>
+        </div>
+
+        <!-- ОКНО ВЫБОРА СКИНОВ -->
+        <div id="skins-modal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <h2>ВЫБЕРИТЕ СКИН</h2>
+                <div class="skins-grid">
+                    <div class="skin-item active" data-skin="dino">
+                        <div class="skin-preview johnny-preview"></div>
+                        <span>JOHNNY JOESTAR</span>
+                    </div>
+                    <div class="skin-item" data-skin="gyro">
+                        <div class="skin-preview gyro-preview"></div>
+                        <span>GYRO RUN</span>
+                    </div>
+                    <div class="skin-item" data-skin="diego">
+                        <div class="skin-preview diego-preview"></div>
+                        <span>SCARY MONSTERS</span>
+                    </div>
+                    <div class="skin-item" data-skin="john">
+                        <div class="skin-preview john-preview"></div>
+                        <span>JOHN ROD</span>
+                    </div>
+                    <div class="skin-item" data-skin="hotpants">
+                        <div class="skin-preview hotpants-preview"></div>
+                        <span>HOT PANTS</span>
+                    </div>
+                    <div class="skin-item" data-skin="wildhunt">
+                        <div class="skin-preview wildhunt-preview"></div>
+                        <span>WILD HUNT</span>
+                    </div>
+                </div>
+                <button id="btn-close-skins" class="menu-btn btn-secondary modal-close-btn">ЗАКРЫТЬ</button>
+            </div>
+        </div>
+
+        <!-- ОКНО ВЫБОРА КАРТ -->
+        <div id="maps-modal" class="modal-overlay hidden">
+            <div class="modal-card modal-card-medium">
+                <h2>ВЫБЕРИТЕ ЛОКАЦИЮ ГОНКИ</h2>
+                <div class="maps-grid">
+                    <div class="map-item active" data-map="devils">
+                        <div class="map-icon" style="background: #dfa465;">🌵</div>
+                        <span>ЛАДОНЬ ДЬЯВОЛА</span>
+                    </div>
+                    <div class="map-item" data-map="sandiego">
+                        <div class="map-icon" style="background: #48dbfb;">🌊</div>
+                        <span>ПЛЯЖ САН-ДИЕГО</span>
+                    </div>
+                    <div class="map-item" data-map="rocky">
+                        <div class="map-icon" style="background: #7f8c8d;">❄️</div>
+                        <span>СКАЛИСТЫЕ ГОРЫ</span>
+                    </div>
+                </div>
+                <button id="btn-close-maps" class="menu-btn btn-secondary modal-close-btn">ЗАКРЫТЬ</button>
+            </div>
+        </div>
+
+        <!-- ОКНО ТАБЛИЦЫ ЛИДЕРОВ -->
+        <div id="leaderboard-modal" class="modal-overlay hidden">
+            <div class="modal-card modal-card-medium">
+                <h2>ТАБЛИЦА ЛИДЕРОВ</h2>
+                <div class="leaderboard-wrapper">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>ГОНЩИК</th>
+                                <th>ОЧКИ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body"></tbody>
+                    </table>
+                </div>
+                <div class="leaderboard-actions">
+                    <button id="btn-close-leader" class="menu-btn btn-secondary modal-close-btn">ЗАКРЫТЬ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ОКНО CREDITS -->
+        <div id="credits-modal" class="modal-overlay hidden">
+            <div class="modal-card modal-card-small">
+                <h2>CREDITS</h2>
+                <div class="credits-list">
+                    <p><strong>АВТОРЫ ИГРЫ:</strong></p>
+                    <p class="credits-authors">Чухин Дмитрий<br>Липеев Матвей</p>
+                    <p class="credits-group">Группа П-341К</p>
+                </div>
+                <button id="btn-close-credits" class="menu-btn btn-secondary modal-close-btn">ЗАКРЫТЬ</button>
+            </div>
+        </div>
+
+        <!-- ИГРОВОЙ ЭКРАН -->
+        <div id="game-screen" class="hidden">
+            <canvas id="gameCanvas" width="800" height="250"></canvas>
+            <div class="game-controls-hint">
+                <span>Прыжок: <b>ПРОБЕЛ</b> / <b>↑</b> / <b>КЛИК</b></span>
+                <button id="btn-back-menu" class="btn-mini">В МЕНЮ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (compat-версия под старый синтаксис) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
